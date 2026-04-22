@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback Bike Store - Edição Copa</title>
+    <style>
+        :root {
+            --brazil-yellow: #FFDF00;
+            --brazil-green: #009B3A;
+            --brazil-blue: #002776;
+            --white: #FFFFFF;
+            --gray: #f4f4f9;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--brazil-blue);
+            background-image: linear-gradient(135deg, #002776 0%, #001540 100%);
+            color: #333;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: var(--white);
+            max-width: 600px;
+            width: 100%;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border-top: 8px solid var(--brazil-yellow);
+        }
+
+        .header-img {
+            width: 100%;
+            height: 200px;
+            background: var(--brazil-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            flex-direction: column;
+            /* Substituir pela URL da sua imagem da loja/bike */
+            background: linear-gradient(rgba(0,155,58,0.7), rgba(0,155,58,0.7)), url('https://images.unsplash.com/photo-1485965120184-e220f721d03e?q=80&w=1000') center/cover;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        h1 { margin: 0; font-size: 24px; }
+        p { color: #666; margin-bottom: 25px; }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: var(--brazil-blue);
+        }
+
+        input[type="text"], select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            border-color: var(--brazil-green);
+            outline: none;
+        }
+
+        .app-screenshot {
+            width: 100%;
+            border-radius: 10px;
+            margin: 10px 0;
+            border: 1px solid #eee;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .option-card {
+            border: 2px solid #eee;
+            padding: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .option-card:hover {
+            border-color: var(--brazil-yellow);
+            background: #fffdf0;
+        }
+
+        input[type="radio"] {
+            display: none;
+        }
+
+        input[type="radio"]:checked + .option-card {
+            border-color: var(--brazil-green);
+            background: #e8f5e9;
+            font-weight: bold;
+        }
+
+        .btn-submit {
+            background: var(--brazil-green);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            width: 100%;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-submit:hover {
+            background: #007a2d;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-img">
+        <h1>Bike Store Cup 2026</h1>
+        <p style="color: white; margin-top: 5px;">Sua opinião vale ouro!</p>
+    </div>
+
+    <div class="content">
+        <form id="bikeForm">
+            <div class="form-group">
+                <label for="nome">Qual seu nome, craque?</label>
+                <input type="text" id="nome" name="nome" placeholder="Ex: Pelé das Bikes" required>
+            </div>
+
+            <div class="form-group">
+                <label>O que achou do visual da nossa vitrine no App?</label>
+                <img src="https://images.unsplash.com/photo-1532298229144-0ee0c57515c5?q=80&w=500" alt="Interface do App" class="app-screenshot">
+                <select name="visual">
+                    <option value="excelente">Excelente (Padrão FIFA)</option>
+                    <option value="bom">Bom, mas pode melhorar</option>
+                    <option value="regular">Regular</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Você indicaria o app para outro ciclista?</label>
+                <div class="options-grid">
+                    <label>
+                        <input type="radio" name="indicacao" value="sim" required>
+                        <div class="option-card">✅ Sim!</div>
+                    </label>
+                    <label>
+                        <input type="radio" name="indicacao" value="ressalvas">
+                        <div class="option-card">⚠️ Com ressalvas</div>
+                    </label>
+                    <label>
+                        <input type="radio" name="indicacao" value="mudancas">
+                        <div class="option-card">🛠️ Após mudanças</div>
+                    </label>
+                    <label>
+                        <input type="radio" name="indicacao" value="nao">
+                        <div class="option-card">❌ Não indicaria</div>
+                    </label>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit">ENVIAR FEEDBACK</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    document.getElementById('bikeForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('Obrigado pelo feedback! Você está ajudando nossa loja a chegar na final!');
+    });
+</script>
+
+</body>
+</html>
